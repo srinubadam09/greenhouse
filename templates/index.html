@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Agriculture Input</title>
+</head>
+<body>
+    <h2>Enter Sensor Data</h2>
+    <form action="/predict" method="POST">
+        <label>Temperature (°C):</label>
+        <input type="number" name="Temperature" required><br><br>
+
+        <label>Humidity (%):</label>
+        <input type="number" name="Humidity" required><br><br>
+
+        <label>Soil Moisture (%):</label>
+        <input type="number" name="Soil_Moisture" required><br><br>
+
+        <label>Light (lux):</label>
+        <input type="number" name="Light" required><br><br>
+
+        <label>CO2 (ppm):</label>
+        <input type="number" name="CO2" required><br><br>
+
+        <label>Crop Type:</label>
+        <select name="Crop_Type" required>
+            <option value="Tomato">Tomato</option>
+            <option value="Cucumber">Cucumber</option>
+            <option value="Lettuce">Lettuce</option>
+            <option value="Pepper">Pepper</option>
+        </select><br><br>
+
+        <label>Time (Hour 0-23):</label>
+        <input type="number" name="Time" min="0" max="23" required><br><br>
+
+        <label>Growth Day:</label>
+        <input type="number" name="Growth_Day" required><br><br>
+
+        <label>External Temp (°C):</label>
+        <input type="number" name="External_Temp" required><br><br>
+
+        <input type="submit" value="Predict">
+    </form>
+</body>
+</html>
