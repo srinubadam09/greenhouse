@@ -1,44 +1,544 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Smart Agriculture Input</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Greenhouse Dashboard</title>
+    <style>
+        /* Global Styles - Natural and organic feel */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2e7d32;
+        }
+
+        /* Container - Main card layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(46, 125, 50, 0.15);
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 1em;
+            opacity: 0.95;
+        }
+
+        /* Form Section */
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        /* Input Groups - Organized layout */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-group label::before {
+            content: "●";
+            color: #81c784;
+            font-size: 0.8em;
+        }
+
+        /* Slider Inputs - Interactive and visual */
+        .slider-container {
+            position: relative;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #a5d6a7 0%, #4caf50 100%);
+            outline: none;
+            -webkit-appearance: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]:hover {
+            background: linear-gradient(to right, #81c784 0%, #43a047 100%);
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4caf50;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #43a047;
+            transform: scale(1.2);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4caf50;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        input[type="range"]::-moz-range-thumb:hover {
+            background: #43a047;
+            transform: scale(1.2);
+        }
+
+        .slider-value {
+            min-width: 70px;
+            padding: 8px 12px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: #2e7d32;
+            font-size: 0.95em;
+        }
+
+        /* Dropdown Select */
+        select {
+            padding: 12px 16px;
+            border: 2px solid #a5d6a7;
+            border-radius: 12px;
+            background: white;
+            font-size: 1em;
+            color: #2e7d32;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        select:hover {
+            border-color: #4caf50;
+            box-shadow: 0 2px 12px rgba(46, 125, 50, 0.15);
+        }
+
+        select:focus {
+            border-color: #43a047;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+        }
+
+        /* Submit Button - Prominent and inviting */
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            color: white;
+            border: none;
+            padding: 16px 60px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(46, 125, 50, 0.25);
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(46, 125, 50, 0.35);
+            background: linear-gradient(135deg, #43a047 0%, #4caf50 100%);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        /* Results Section - Color-coded badges */
+        .results {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f1f8e9;
+            border-radius: 16px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results h3 {
+            color: #2e7d32;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .result-card {
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card.on {
+            background: linear-gradient(135deg, #66bb6a 0%, #81c784 100%);
+            color: white;
+        }
+
+        .result-card.off {
+            background: linear-gradient(135deg, #ef5350 0%, #e57373 100%);
+            color: white;
+        }
+
+        .result-card .device-name {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .result-card .status {
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 16px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            button[type="submit"] {
+                width: 100%;
+                padding: 16px 40px;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #4caf50;
+            font-weight: 600;
+        }
+
+        .loading.show {
+            display: block;
+        }
+    </style>
 </head>
 <body>
-    <h2>Enter Sensor Data</h2>
-    <form action="/predict" method="POST">
-        <label>Temperature (°C):</label>
-        <input type="number" name="Temperature" required><br><br>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Smart Greenhouse Dashboard</h1>
+            <p>Monitor and optimize your greenhouse environment</p>
+        </div>
 
-        <label>Humidity (%):</label>
-        <input type="number" name="Humidity" required><br><br>
+        <!-- Form Section -->
+        <div class="form-container">
+            <form id="greenhouseForm" action="/predict" method="POST">
+                <div class="input-grid">
+                    <!-- Temperature -->
+                    <div class="input-group">
+                        <label for="temperature">Temperature (°C)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="temperature" name="Temperature" min="0" max="50" value="25" step="0.5" required>
+                            <span class="slider-value" id="tempValue">25°C</span>
+                        </div>
+                    </div>
 
-        <label>Soil Moisture (%):</label>
-        <input type="number" name="Soil_Moisture" required><br><br>
+                    <!-- Humidity -->
+                    <div class="input-group">
+                        <label for="humidity">Humidity (%)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="humidity" name="Humidity" min="0" max="100" value="60" required>
+                            <span class="slider-value" id="humValue">60%</span>
+                        </div>
+                    </div>
 
-        <label>Light (lux):</label>
-        <input type="number" name="Light" required><br><br>
+                    <!-- Soil Moisture -->
+                    <div class="input-group">
+                        <label for="soilMoisture">Soil Moisture (%)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="soilMoisture" name="Soil_Moisture" min="0" max="100" value="50" required>
+                            <span class="slider-value" id="soilValue">50%</span>
+                        </div>
+                    </div>
 
-        <label>CO2 (ppm):</label>
-        <input type="number" name="CO2" required><br><br>
+                    <!-- Light -->
+                    <div class="input-group">
+                        <label for="light">Light (lux)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="light" name="Light" min="0" max="100000" value="20000" step="1000" required>
+                            <span class="slider-value" id="lightValue">20000</span>
+                        </div>
+                    </div>
 
-        <label>Crop Type:</label>
-        <select name="Crop_Type" required>
-            <option value="Tomato">Tomato</option>
-            <option value="Cucumber">Cucumber</option>
-            <option value="Lettuce">Lettuce</option>
-            <option value="Pepper">Pepper</option>
-        </select><br><br>
+                    <!-- CO2 -->
+                    <div class="input-group">
+                        <label for="co2">CO2 (ppm)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="co2" name="CO2" min="300" max="2000" value="800" step="10" required>
+                            <span class="slider-value" id="co2Value">800</span>
+                        </div>
+                    </div>
 
-        <label>Time (Hour 0-23):</label>
-        <input type="number" name="Time" min="0" max="23" required><br><br>
+                    <!-- Crop Type -->
+                    <div class="input-group">
+                        <label for="cropType">Crop Type</label>
+                        <select id="cropType" name="Crop_Type" required>
+                            <option value="Tomato">Tomato</option>
+                            <option value="Cucumber">Cucumber</option>
+                            <option value="Lettuce">Lettuce</option>
+                            <option value="Pepper">Pepper</option>
+                        </select>
+                    </div>
 
-        <label>Growth Day:</label>
-        <input type="number" name="Growth_Day" required><br><br>
+                    <!-- Time -->
+                    <div class="input-group">
+                        <label for="time">Time (Hour of Day)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="time" name="Time" min="0" max="23" value="12" required>
+                            <span class="slider-value" id="timeValue">12:00</span>
+                        </div>
+                    </div>
 
-        <label>External Temp (°C):</label>
-        <input type="number" name="External_Temp" required><br><br>
+                    <!-- Growth Day -->
+                    <div class="input-group">
+                        <label for="growthDay">Growth Day</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="growthDay" name="Growth_Day" min="1" max="120" value="30" required>
+                            <span class="slider-value" id="growthValue">Day 30</span>
+                        </div>
+                    </div>
 
-        <input type="submit" value="Predict">
-    </form>
+                    <!-- External Temperature -->
+                    <div class="input-group">
+                        <label for="externalTemp">External Temperature (°C)</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="externalTemp" name="External_Temp" min="-10" max="50" value="20" step="0.5" required>
+                            <span class="slider-value" id="extTempValue">20°C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="submit-container">
+                    <button type="submit">Analyze & Predict</button>
+                </div>
+            </form>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading">
+                Analyzing greenhouse conditions...
+            </div>
+
+            <!-- Results Section -->
+            <div class="results" id="results">
+                <h3>Predicted Control Actions</h3>
+                <div class="results-grid">
+                    <div class="result-card" id="fanCard">
+                        <div class="device-name">Ventilation Fan</div>
+                        <div class="status" id="fanStatus">--</div>
+                    </div>
+                    <div class="result-card" id="pumpCard">
+                        <div class="device-name">Water Pump</div>
+                        <div class="status" id="pumpStatus">--</div>
+                    </div>
+                    <div class="result-card" id="lightCard">
+                        <div class="device-name">Grow Lights</div>
+                        <div class="status" id="lightStatus">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Slider value updates - Real-time feedback
+        const sliders = [
+            { id: 'temperature', valueId: 'tempValue', suffix: '°C' },
+            { id: 'humidity', valueId: 'humValue', suffix: '%' },
+            { id: 'soilMoisture', valueId: 'soilValue', suffix: '%' },
+            { id: 'light', valueId: 'lightValue', suffix: '' },
+            { id: 'co2', valueId: 'co2Value', suffix: '' },
+            { id: 'externalTemp', valueId: 'extTempValue', suffix: '°C' }
+        ];
+
+        sliders.forEach(slider => {
+            const input = document.getElementById(slider.id);
+            const display = document.getElementById(slider.valueId);
+
+            input.addEventListener('input', function() {
+                display.textContent = this.value + slider.suffix;
+            });
+        });
+
+        // Time slider - Show as HH:00 format
+        const timeSlider = document.getElementById('time');
+        const timeValue = document.getElementById('timeValue');
+        timeSlider.addEventListener('input', function() {
+            timeValue.textContent = this.value.padStart(2, '0') + ':00';
+        });
+
+        // Growth Day slider - Show as "Day X"
+        const growthSlider = document.getElementById('growthDay');
+        const growthValue = document.getElementById('growthValue');
+        growthSlider.addEventListener('input', function() {
+            growthValue.textContent = 'Day ' + this.value;
+        });
+
+        // Form submission - Handle with AJAX for smooth experience
+        const form = document.getElementById('greenhouseForm');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Show loading state
+            loading.classList.add('show');
+            results.classList.remove('show');
+
+            // Submit form data
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                // Update results
+                updateResults(data.fan, data.pump, data.light);
+
+                // Hide loading and show results
+                loading.classList.remove('show');
+                results.classList.add('show');
+
+            } catch (error) {
+                console.error('Error:', error);
+                loading.classList.remove('show');
+                alert('An error occurred. Please try again.');
+            }
+        });
+
+        // Update result cards with predictions
+        function updateResults(fan, pump, light) {
+            const fanCard = document.getElementById('fanCard');
+            const pumpCard = document.getElementById('pumpCard');
+            const lightCard = document.getElementById('lightCard');
+            const fanStatus = document.getElementById('fanStatus');
+            const pumpStatus = document.getElementById('pumpStatus');
+            const lightStatus = document.getElementById('lightStatus');
+
+            // Fan
+            fanCard.className = 'result-card ' + (fan ? 'on' : 'off');
+            fanStatus.textContent = fan ? 'ON' : 'OFF';
+
+            // Pump
+            pumpCard.className = 'result-card ' + (pump ? 'on' : 'off');
+            pumpStatus.textContent = pump ? 'ON' : 'OFF';
+
+            // Light
+            lightCard.className = 'result-card ' + (light ? 'on' : 'off');
+            lightStatus.textContent = light ? 'ON' : 'OFF';
+        }
+    </script>
 </body>
 </html>

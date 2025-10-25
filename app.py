@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 import pickle
 import pandas as pd
 
@@ -39,7 +39,12 @@ def predict():
     prediction = model.predict(df)
     fan, pump, light_on = (prediction[0] > 0.5).astype(int)
 
-    return f"<h3>Predicted Outputs:</h3><p>Fan: {fan}<br>Pump: {pump}<br>Light ON: {light_on}</p>"
+    # Return JSON response for AJAX
+    return jsonify({
+        'fan': bool(fan),
+        'pump': bool(pump),
+        'light': bool(light_on)
+    })
 
 if __name__ == "__main__":
     app.run(debug=True)
