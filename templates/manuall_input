@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Crop Input</title>
+<style>
+body {font-family: Arial, sans-serif; background:#f0f7f2; color:#333; padding:20px;}
+.container {max-width:500px; margin:auto; background:#fff; padding:30px; border-radius:12px; box-shadow:0 10px 20px rgba(0,0,0,0.1);}
+h1 {text-align:center; color:#2c6e49; margin-bottom:20px;}
+label {display:block; margin-top:15px; font-weight:bold;}
+input, select {width:100%; padding:10px; margin-top:5px; border-radius:6px; border:1px solid #ccc;}
+input[type=submit] {background:#2c6e49; color:#fff; border:none; padding:12px; margin-top:20px; cursor:pointer; border-radius:8px; transition:0.3s;}
+input[type=submit]:hover {background:#1e4b33;}
+.output {margin-top:20px; padding:15px; border-radius:10px; background:#e8f5e9;}
+.output span {display:inline-block; padding:8px 15px; margin-right:10px; border-radius:6px;}
+.on {background:#4caf50; color:white;}
+.off {background:#f44336; color:white;}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Manual Crop Input</h1>
+    <form method="POST">
+        <label>Crop Type:</label>
+        <select name="Crop_Type" required>
+            <option value="Tomato">Tomato</option>
+            <option value="Cucumber">Cucumber</option>
+            <option value="Lettuce">Lettuce</option>
+            <option value="Pepper">Pepper</option>
+        </select>
+
+        <label>Growth Day:</label>
+        <input type="number" name="Growth_Day" min="1" required>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if fan is not none %}
+    <div class="output">
+        <h3>Predicted Controls:</h3>
+        <span class="{{ 'on' if fan else 'off' }}">Fan {{ 'ON' if fan else 'OFF' }}</span>
+        <span class="{{ 'on' if pump else 'off' }}">Pump {{ 'ON' if pump else 'OFF' }}</span>
+        <span class="{{ 'on' if light else 'off' }}">Light {{ 'ON' if light else 'OFF' }}</span>
+        <p>Crop: {{ crop }}, Growth Day: {{ growth }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
